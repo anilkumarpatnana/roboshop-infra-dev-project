@@ -1,6 +1,6 @@
 module "vpc" {
 
-    source = "../../terraform-vpc-module/terraform-vpc-module"
+    source = "git::https://github.com/anilkumarpatnana/terraform-vpc-module.git?ref=main"
 
     project = var.project
     environment = var.environment
@@ -12,4 +12,12 @@ module "vpc" {
     
     is_peering_required = false
 
+}
+
+resource "aws_ssm_parameter" "ami_id" {
+
+    type = "String"
+    name = "/${var.project}/${var.environment}/ami_id"
+    value = "ami-0055977a6e828a4f4"
+  
 }
