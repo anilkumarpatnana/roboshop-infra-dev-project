@@ -424,6 +424,20 @@ resource "aws_vpc_security_group_ingress_rule" "frontend_alb_public_https" {
 
 }
 
+# bastion is accepting connections from my laptop on port ssh
+
+resource "aws_vpc_security_group_ingress_rule" "bastion_mylaptopip" {
+  security_group_id = local.bastion_sg_id     # give sg id where you want to add rule
+  description       = "Allowing connections from my laptop on ssh"
+  
+  ip_protocol       = "tcp"
+  from_port         = 22
+  to_port           = 22
+  cidr_ipv4 = "${chomp(data.http.my_ipv4.response_body)}/32" # source, where traffic is coming from public
+
+}
+
+
 
 
 

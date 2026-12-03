@@ -1,7 +1,26 @@
 locals {
 
-    db_subnet_ids = split(",",data.aws_ssm_parameter.db_subnet_ids.value)
+    db_subnet_ids = split(",",data.aws_ssm_parameter.db_subnet_ids.value)[0]
 
+    ami_id = data.aws_ssm_parameter.ami_id.value
+
+    mongodb_sg_id = data.aws_ssm_parameter.mongodb_sg_id
+
+     common_name = "${var.project}-${var.environment}"
+
+    common_tags = {
+
+    project = var.project
+
+    environment  = var.environment
+
+    terraform = "true"
+    
+    Name  = local.common_name
+
+    }
+
+    component = "mongodb"
 
 
 
