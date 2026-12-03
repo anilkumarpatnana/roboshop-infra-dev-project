@@ -3,11 +3,11 @@ module "mongodb" {
     source = "git::https://github.com/anilkumarpatnana/terraform-ec2-module.git?ref=main"
     project  = var.project
     environment = var.environment
-    instance_name = locals.common_name
+    instance_name = local.common_name
     instance_type = var.instance_type
-    vpc_security_group_ids = [locals.mongodb_sg_id]
-    subnet_ids = [locals.db_subnet_ids]
-    ami_id = locals.ami_id
+    vpc_security_group_ids = [local.mongodb_sg_id]
+    subnet_ids = [local.db_subnet_ids]
+    ami_id = local.ami_id
 
     ec2_tags = local.common_tags
   

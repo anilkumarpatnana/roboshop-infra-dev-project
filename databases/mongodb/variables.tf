@@ -14,24 +14,7 @@ variable "environment" {
 
 }
 
-variable "ami_id" {
 
-    type = string
-
-  
-}
-
-variable "instance_name" {
-
-    type = string
-  
-}
-
-variable "subnet_ids" {
-  
-   type = list
-
-}
 
 variable "instance_type" {
 
@@ -40,14 +23,3 @@ variable "instance_type" {
    default = "t3.micro"
 }
 
-variable "vpc_security_group_ids" {
-
-    type = list
-  
-}
-
-variable "ec2_tags" {
-
-    type  = map
-  
-}

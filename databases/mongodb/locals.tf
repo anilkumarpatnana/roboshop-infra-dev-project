@@ -4,7 +4,7 @@ locals {
 
     ami_id = data.aws_ssm_parameter.ami_id.value
 
-    mongodb_sg_id = data.aws_ssm_parameter.mongodb_sg_id
+    mongodb_sg_id = data.aws_ssm_parameter.mongodb_sg_id.value
 
      common_name = "${var.project}-${var.environment}"
 
