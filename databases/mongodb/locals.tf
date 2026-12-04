@@ -16,7 +16,6 @@ locals {
 
     terraform = "true"
     
-    Name  = local.common_name
 
     }
 
