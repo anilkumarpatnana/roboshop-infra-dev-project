@@ -45,7 +45,7 @@ resource "aws_iam_policy" "mysql_aws_ssm" {
   
 }
 
-resource "aws_iam_policy_attachment" "mysql" {
+resource "aws_iam_policy_role_attachment" "mysql" {
 
     name = "${var.project}-${var.environment}-${local.component}-policy-attatchement"
     roles = aws_iam_role.mysql.name
