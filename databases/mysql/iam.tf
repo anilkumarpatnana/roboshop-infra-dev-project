@@ -25,7 +25,7 @@ resource "aws_iam_policy" "mysql_aws_ssm" {
 
     name = "${var.project}-${var.environment}-${local.component}-policy"
 
-    policy = jsondecode({
+    policy = jsonencode({
 	"Version": "2012-10-17",
 	"Statement": [
 		{
