@@ -14,41 +14,41 @@ module "rabbitmq" {
     iam_instance_profile = aws_iam_instance_profile.rabbitmq_ec2_profile.name
 }
 
-resource "terraform_data" "bootstrap" {
+# resource "terraform_data" "bootstrap" {
 
 
- triggers_replace = [
-        module.rabbitmq.private_ip
- ]
+#  triggers_replace = [
+#         module.rabbitmq.private_ip
+#  ]
  
 
 
- connection {
-   type = "ssh"
-   user = "ec2-user"
-   password = "DevOps321"
-   host = module.rabbitmq.private_ip
- }
+#  connection {
+#    type = "ssh"
+#    user = "ec2-user"
+#    password = "DevOps321"
+#    host = module.rabbitmq.private_ip
+#  }
 
- provisioner "file" {
+#  provisioner "file" {
 
-    source = "${path.module}/bootstrap.sh"
-    destination = "/tmp/bootstrap.sh"
+#     source = "${path.module}/bootstrap.sh"
+#     destination = "/tmp/bootstrap.sh"
    
- }
+#  }
 
- provisioner "remote-exec" {
+#  provisioner "remote-exec" {
 
-    inline = [ 
-        "chmod +x /tmp/bootstrap.sh",
-        "sudo sh /tmp/bootstrap.sh"
-     ]
+#     inline = [ 
+#         "chmod +x /tmp/bootstrap.sh",
+#         "sudo sh /tmp/bootstrap.sh"
+#      ]
    
- }
+#  }
 
- depends_on = [ aws_route53_record.main ]
+#  depends_on = [ aws_route53_record.main ]
 
-}
+# }
 
 
 resource "aws_route53_record" "main" {
