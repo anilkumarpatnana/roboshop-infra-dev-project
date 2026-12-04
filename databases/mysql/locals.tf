@@ -4,7 +4,7 @@ locals {
 
     ami_id = data.aws_ssm_parameter.ami_id.value
 
-    redis_sg_id = data.aws_ssm_parameter.redis_sg_id.value
+    mysql_sg_id = data.aws_ssm_parameter.mysql_sg_id.value
 
     domain_name = "anilkumarpatnana.online"
 
@@ -23,7 +23,7 @@ locals {
 
     }
 
-    component = "redis"
+    component = "mysql"
 
 
 
