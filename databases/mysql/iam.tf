@@ -25,24 +25,17 @@ resource "aws_iam_policy" "mysql_aws_ssm" {
 
     name = "${var.project}-${var.environment}-${local.component}-policy"
 
-    policy = jsonencode({
-	"Version": "2012-10-17",
-	"Statement": [
-		{
-			"Sid": "VisualEditor0",
-			"Effect": "Allow",
-			"Action": "ssm:GetParameter",
-			"Resource": "arn:aws:ssm:us-east-1:766577085970:parameter/roboshop/dev/mysql/mysql_secure_installation"
-		},
-		{
-			"Sid": "VisualEditor1",
-			"Effect": "Allow",
-			"Action": "ssm:DescribeParameters",
-			"Resource": "*"
-		}
-	]
-})
-  
+policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid      = "VisualEditor0"
+        Effect   = "Allow"
+        Action   = "ssm:GetParameter"
+        Resource = "arn:aws:ssm:us-east-1:766577085970:parameter/roboshop/dev/mysql/mysql_secure_installation"
+      }
+    ]
+  })  
 }
 
 resource "aws_iam_role_policy_attachment" "mysql" {
