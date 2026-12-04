@@ -1,5 +1,7 @@
 #!/bin/bash
 
+ansible-galaxy collection install amazon.aws
+
 sudo dnf install ansible -y
 
 cd /home/ec2-user

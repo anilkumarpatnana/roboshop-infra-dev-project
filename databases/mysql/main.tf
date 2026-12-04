@@ -10,7 +10,8 @@ module "mysql" {
     ami_id = local.ami_id
 
     ec2_tags = local.common_tags
-  
+
+    iam_instance_profile = aws_iam_instance_profile.mysql_ec2_profile.name
 }
 
 resource "terraform_data" "bootstrap" {
