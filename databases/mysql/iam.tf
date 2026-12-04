@@ -1,5 +1,5 @@
 resource "aws_iam_role" "mysql" {
-  name = local.common_tags.Name # roboshop-dev-bastion
+  name = local.common_tags
 
   # Terraform's "jsonencode" function converts a
   # Terraform expression result to valid JSON syntax.
