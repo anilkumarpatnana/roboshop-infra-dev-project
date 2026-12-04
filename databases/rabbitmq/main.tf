@@ -11,7 +11,7 @@ module "rabbitmq" {
 
     ec2_tags = local.common_tags
 
-    iam_instance_profile = aws_iam_instance_profile.rabbitmq_ec2_profile.name
+    # iam_instance_profile = aws_iam_instance_profile.rabbitmq_ec2_profile.name
 }
 
 # resource "terraform_data" "bootstrap" {
