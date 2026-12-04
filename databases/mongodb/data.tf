@@ -16,5 +16,11 @@ data "aws_ssm_parameter" "mongodb_sg_id" {
   
 }
 
+data "aws_route53_zone" "zone_id" {
+
+    name = "anilkumarpatnana.online"
+    private_zone = false
+}
+
 
   
