@@ -46,7 +46,7 @@ resource "terraform_data" "bootstrap" {
  }
 
 
-
+depends_on = [ aws_route53_record.main ]
   
 }
 
