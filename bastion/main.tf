@@ -11,6 +11,12 @@ module "bastion" {
 
     ec2_tags = local.common_tags
     iam_instance_profile   = aws_iam_instance_profile.bastion.name
+
+
+    root_block_device = {
+    volume_type = "gp3"
+    volume_size = 50
+  }
   
 }
 
