@@ -57,6 +57,7 @@ resource "aws_route53_record" "main" {
     type = "A"
     zone_id = local.zone_id
     records = [module.mongodb.private_ip]
+    ttl = 1
 
 
   
