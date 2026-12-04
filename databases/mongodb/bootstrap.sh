@@ -10,4 +10,4 @@ cd Roboshop-Ansible-V3.git
 
 git pull
 
-ansible-playbook -e component=mongodb main.yaml
+ansible-playbook -e component=mongodb -e env=dev main.yaml
