@@ -10,7 +10,7 @@ terraform {
  backend "s3" {
 
     bucket = "roboshop-infra-dev-state"
-    key = "databases/redis.tfstate"
+    key = "databases/mysql.tfstate"
     region = "us-east-1"
     encrypt = true
     use_lockfile = true
