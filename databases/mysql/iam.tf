@@ -1,5 +1,5 @@
 resource "aws_iam_role" "mysql" {
-  name = local.common_tags
+    name = "${var.project}-${var.environment}-${local.component}-iam-role"
 
   # Terraform's "jsonencode" function converts a
   # Terraform expression result to valid JSON syntax.
