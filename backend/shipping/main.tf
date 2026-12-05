@@ -60,7 +60,20 @@ resource "aws_route53_record" "main" {
     zone_id = local.zone_id
     records = [module.shipping.private_ip]
     ttl = 1
+}
 
+resource "aws_ssm_parameter" "shipping_db_user" {
 
+    name ="/${var.project}/${var.environment}/shipping_db_user"
+    type = "String"
+    value = "shipping"
+  
+}
+
+resource "aws_ssm_parameter" "shipping_db_password" {
+
+    name ="/${var.project}/${var.environment}/shipping_db_password"
+    type = "String"
+    value = "RoboShop@1"
   
 }
