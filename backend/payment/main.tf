@@ -62,19 +62,3 @@ resource "aws_route53_record" "main" {
     records = [module.payment.private_ip]
     ttl = 1
 }
-
-# resource "aws_ssm_parameter" "payment_db_user" {
-
-#     name ="/${var.project}/${var.environment}/${local.component}/payment_db_user"
-#     type = "String"
-#     value = "payment"
-  
-# }
-
-# resource "aws_ssm_parameter" "payment_db_password" {
-
-#     name ="/${var.project}/${var.environment}/${local.component}/payment_db_password"
-#     type = "String"
-#     value = "RoboShop@1"
-  
-# }

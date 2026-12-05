@@ -6,7 +6,7 @@ output "private_ip" {
 
 output "instance_id" {
 
-    value = module.mysql.private_ip
+    value = module.mysql.instance_id
 }
 
 

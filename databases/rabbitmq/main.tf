@@ -76,18 +76,3 @@ resource "aws_ssm_parameter" "rabbitmq_password" {
   
 }
 
-resource "aws_ssm_parameter" "rabbitmq_amqp_user" {
-
-    name = "/${var.project}/${var.environment}/${local.component}/rabbitmq_amqp_user"
-    type = "String"
-    value = "roboshop"
-  
-}
-
-resource "aws_ssm_parameter" "rabbitmq_amqp_password" {
-
-    name = "/${var.project}/${var.environment}/${local.component}/rabbitmq_amqp_password"
-    type = "String"
-    value = "RoboShop@1"
-  
-}
