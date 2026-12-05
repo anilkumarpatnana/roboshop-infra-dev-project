@@ -8,6 +8,7 @@ module "shipping" {
     vpc_security_group_ids = [local.shipping_sg_id]
     subnet_ids = [local.private_subnet_ids]
     ami_id = local.ami_id
+    iam_instance_profile = aws_iam_instance_profile.shipping_ec2_profile.name
 
     ec2_tags = local.common_tags
   
