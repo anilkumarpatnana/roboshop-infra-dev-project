@@ -65,7 +65,7 @@ resource "aws_route53_record" "main" {
 
 resource "aws_ssm_parameter" "shipping_db_user" {
 
-    name ="/${var.project}/${var.environment}/shipping_db_user"
+    name ="/${var.project}/${var.environment}/${local.component}/shipping_db_user"
     type = "String"
     value = "shipping"
   
@@ -73,7 +73,7 @@ resource "aws_ssm_parameter" "shipping_db_user" {
 
 resource "aws_ssm_parameter" "shipping_db_password" {
 
-    name ="/${var.project}/${var.environment}/shipping_db_password"
+    name ="/${var.project}/${var.environment}/${local.component}/shipping_db_password"
     type = "String"
     value = "RoboShop@1"
   
