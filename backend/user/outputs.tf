@@ -6,7 +6,7 @@ output "private_ip" {
 
 output "instance_id" {
 
-    value = module.user.private_ip.instance_id
+    value = module.user.instance_id
 }
 
 
