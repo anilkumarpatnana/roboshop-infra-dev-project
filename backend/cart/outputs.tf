@@ -1,0 +1,12 @@
+
+output "private_ip" {
+
+    value = module.cart.private_ip
+}
+
+output "instance_id" {
+
+    value = module.cart.private_ip
+}
+
+
