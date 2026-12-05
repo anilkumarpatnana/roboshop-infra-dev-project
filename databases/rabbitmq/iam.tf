@@ -33,8 +33,7 @@ policy = jsonencode({
         Resource = [
                           "arn:aws:ssm:us-east-1:766577085970:parameter/roboshop/dev/rabbitmq/rabbitmq_user",
                           "arn:aws:ssm:us-east-1:766577085970:parameter/roboshop/dev/rabbitmq/rabbitmq_password",
-                          "arn:aws:ssm:us-east-1:766577085970:parameter/roboshop/dev/rabbitmq/rabbitmq_amqp_user",
-                          "arn:aws:ssm:us-east-1:766577085970:parameter/roboshop/dev/rabbitmq/rabbitmq_amqp_password"
+                          
                           
                           ]
       }
