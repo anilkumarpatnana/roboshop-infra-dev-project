@@ -47,21 +47,12 @@ resource "terraform_data" "bootstrap" {
  }
 
 
-depends_on = [ aws_route53_record.main ]
 
 
   
 }
 
 
-resource "aws_route53_record" "main" {
-
-    name = "${local.component}-${var.environment}.${local.domain_name}"
-    type = "A"
-    zone_id = local.zone_id
-    records = [module.shipping.private_ip]
-    ttl = 1
-}
 
 resource "aws_ssm_parameter" "shipping_db_user" {
 

@@ -47,18 +47,9 @@ resource "terraform_data" "bootstrap" {
  }
 
 
-depends_on = [ aws_route53_record.main ]
 
 
   
 }
 
 
-resource "aws_route53_record" "main" {
-
-    name = "${local.component}-${var.environment}.${local.domain_name}"
-    type = "A"
-    zone_id = local.zone_id
-    records = [module.payment.private_ip]
-    ttl = 1
-}
