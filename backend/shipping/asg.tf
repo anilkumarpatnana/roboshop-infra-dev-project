@@ -117,7 +117,7 @@ resource "aws_autoscaling_policy" "payment" {
 
     target_value = 75.0
   }
-    cooldown = 120
+    
 
 }
 
