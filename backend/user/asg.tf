@@ -1,18 +1,18 @@
-resource "aws_ec2_instance_state" "catalogue" {
+resource "aws_ec2_instance_state" "user" {
  
-    instance_id = module.catalogue.instance_id
+    instance_id = module.user.instance_id
     state = "stopped"
 
     depends_on = [ terraform_data.bootstrap ]
 
 }
 
-resource "aws_ami_from_instance" "catalogue" {
+resource "aws_ami_from_instance" "user" {
 
     name = "${var.project}-${var.environment}-${local.component}-ami"
-    source_instance_id = module.catalogue.instance_id
+    source_instance_id = module.user.instance_id
 
-    depends_on = [ aws_ec2_instance_state.catalogue ]
+    depends_on = [ aws_ec2_instance_state.user ]
 
 tags = merge(local.common_tags,
     {
@@ -23,14 +23,14 @@ tags = merge(local.common_tags,
   
 }
 
-resource "aws_launch_template" "catalogue" {
+resource "aws_launch_template" "user" {
   name = "${var.project}-${var.environment}-${local.component}-launch_template"
 
-  image_id = aws_ami_from_instance.catalogue.id
+  image_id = aws_ami_from_instance.user.id
 
   instance_type = "t3.micro"
 
-  vpc_security_group_ids = [local.catalogue_sg_id]
+  vpc_security_group_ids = [local.user_sg_id]
 
   update_default_version = true
 
@@ -47,7 +47,7 @@ resource "aws_launch_template" "catalogue" {
 
 }
 
-resource "aws_lb_target_group" "catalogue" {
+resource "aws_lb_target_group" "user" {
   name = "${var.project}-${var.environment}-${local.component}-TG"
   port     = 8080
   protocol = "HTTP"
@@ -66,7 +66,7 @@ resource "aws_lb_target_group" "catalogue" {
 }
 
 
-resource "aws_autoscaling_group" "catalogue" {
+resource "aws_autoscaling_group" "user" {
   name = "${var.project}-${var.environment}-${local.component}-ASG"
   max_size                  = 5
   min_size                  = 2
@@ -77,11 +77,11 @@ resource "aws_autoscaling_group" "catalogue" {
   vpc_zone_identifier       = [local.private_subnet_ids[0]]
   
   launch_template {
-    name = aws_launch_template.catalogue.name
+    name = aws_launch_template.user.name
     version = "$Latest"
   }
 
-  target_group_arns = [aws_lb_target_group.catalogue.arn]
+  target_group_arns = [aws_lb_target_group.user.arn]
 tag {
     key                 = "Name"
     value               = "${var.project}-${var.environment}-${local.component}"
