@@ -117,6 +117,8 @@ resource "aws_autoscaling_policy" "user" {
 
     target_value = 75.0
   }
+    cooldown = 120
+
 }
 
 
