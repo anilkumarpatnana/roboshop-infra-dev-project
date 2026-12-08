@@ -121,4 +121,21 @@ resource "aws_autoscaling_policy" "shipping" {
 
 }
 
+resource "aws_lb_listener_rule" "shipping" {
+  listener_arn = local.backend_alb_listener_arn
+  priority     = 40
+
+  action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.shipping.arn
+  }
+
+  condition {
+    host_header {
+      values = ["${local.component}.backend-alb-${var.environment}.${local.domain_name}"]
+    }
+  }
+}
+
+
 
