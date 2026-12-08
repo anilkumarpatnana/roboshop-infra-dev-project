@@ -138,4 +138,19 @@ resource "aws_lb_listener_rule" "payment" {
 }
 
 
+resource "terraform_data" "terminate_payment_instance" {
+
+  triggers_replace = [
+    module.payment.instance_id
+  ]
+
+  depends_on = [ aws_autoscaling_policy.payment ]
+
+  provisioner "local-exec" {
+
+    command = "aws ec2 terminate-instances --instance-ids ${module.payment.instance_id}"
+
+  }
+  
+}
 

@@ -137,5 +137,22 @@ resource "aws_lb_listener_rule" "user" {
   }
 }
 
+resource "terraform_data" "terminate_user_instance" {
+
+  triggers_replace = [
+    module.user.instance_id
+  ]
+
+  depends_on = [ aws_autoscaling_policy.user ]
+
+  provisioner "local-exec" {
+
+    command = "aws ec2 terminate-instances --instance-ids ${module.user.instance_id}"
+
+  }
+  
+}
+
+
 
 

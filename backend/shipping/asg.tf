@@ -137,5 +137,22 @@ resource "aws_lb_listener_rule" "shipping" {
   }
 }
 
+resource "terraform_data" "terminate_shipping_instance" {
+
+  triggers_replace = [
+    module.shipping.instance_id
+  ]
+
+  depends_on = [ aws_autoscaling_policy.shipping ]
+
+  provisioner "local-exec" {
+
+    command = "aws ec2 terminate-instances --instance-ids ${module.shipping.instance_id}"
+
+  }
+  
+}
+
+
 
 

@@ -138,5 +138,22 @@ resource "aws_lb_listener_rule" "catalogue" {
   }
 }
 
+resource "terraform_data" "terminate_catalogue_instance" {
+
+  triggers_replace = [
+    module.catalogue.instance_id
+  ]
+
+  depends_on = [ aws_autoscaling_policy.catalogue ]
+
+  provisioner "local-exec" {
+
+    command = "aws ec2 terminate-instances --instance-ids ${module.catalogue.instance_id}"
+
+  }
+  
+}
+
+
 
 
