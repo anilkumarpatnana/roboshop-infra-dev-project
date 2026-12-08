@@ -105,9 +105,9 @@ tag {
 
 }
 
-resource "aws_autoscaling_policy" "payment" {
+resource "aws_autoscaling_policy" "shipping" {
   name = "${var.project}-${var.environment}-${local.component}-ASPolicy"
-  autoscaling_group_name = aws_autoscaling_group.payment.name
+  autoscaling_group_name = aws_autoscaling_group.shipping.name
   policy_type            = "TargetTrackingScaling"
 
   target_tracking_configuration {
