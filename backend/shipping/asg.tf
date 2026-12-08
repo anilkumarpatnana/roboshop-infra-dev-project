@@ -52,6 +52,8 @@ resource "aws_lb_target_group" "shipping" {
   port     = 8080
   protocol = "HTTP"
   vpc_id   = local.vpc_id
+  deregistration_delay = 10
+
 
   health_check {
     path                = "/health"
@@ -82,10 +84,39 @@ resource "aws_autoscaling_group" "shipping" {
   }
 
   target_group_arns = [aws_lb_target_group.shipping.arn]
+
+    instance_refresh {
+    strategy = "Rolling"
+    preferences {
+      min_healthy_percentage = 50
+    }
+    triggers = ["launch_template"]
+  }
+
 tag {
     key                 = "Name"
     value               = "${var.project}-${var.environment}-${local.component}"
     propagate_at_launch = true
   }
+
+    timeouts {
+    delete = "15m"
+  }
+
 }
+
+resource "aws_autoscaling_policy" "payment" {
+  name = "${var.project}-${var.environment}-${local.component}-ASPolicy"
+  autoscaling_group_name = aws_autoscaling_group.payment.name
+  policy_type            = "TargetTrackingScaling"
+
+  target_tracking_configuration {
+    predefined_metric_specification {
+      predefined_metric_type = "ASGAverageCPUUtilization"
+    }
+
+    target_value = 75.0
+  }
+}
+
 
