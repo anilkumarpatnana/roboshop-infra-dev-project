@@ -6,7 +6,7 @@ module "payment" {
     instance_name = local.component
     instance_type = var.instance_type
     vpc_security_group_ids = [local.payment_sg_id]
-    subnet_ids = [local.private_subnet_ids]
+    subnet_ids = [local.private_subnet_ids[0]]
     ami_id = local.ami_id
     iam_instance_profile = aws_iam_instance_profile.payment_ec2_profile.name
 

@@ -21,3 +21,10 @@ data "aws_route53_zone" "zone_id" {
     name = "anilkumarpatnana.online"
     private_zone = false
 }
+
+data "aws_ssm_parameter" "vpc_id" {
+
+    name ="/${var.project}/${var.environment}/vpc_id"
+  
+}
+
