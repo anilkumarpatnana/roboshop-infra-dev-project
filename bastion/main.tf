@@ -15,7 +15,7 @@ module "bastion" {
 
     root_block_device = {
     volume_type = "gp3"
-    volume_size = 70
+    volume_size = 50
   }
   
 }
