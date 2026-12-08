@@ -129,7 +129,7 @@ resource "aws_lb_listener_rule" "cart" {
 
   condition {
     host_header {
-      values = ["catalogue.backend-alb-${var.environment}.${local.domain_name}"]
+      values = ["${local.component}.backend-alb-${var.environment}.${local.domain_name}"]
     }
   }
 }
