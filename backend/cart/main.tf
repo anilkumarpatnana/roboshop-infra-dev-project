@@ -6,7 +6,7 @@ module "cart" {
     instance_name = local.component
     instance_type = var.instance_type
     vpc_security_group_ids = [local.cart_sg_id]
-    subnet_ids = [local.private_subnet_ids]
+    subnet_ids = [local.private_subnet_ids[0]]
     ami_id = local.ami_id
 
     ec2_tags = local.common_tags
