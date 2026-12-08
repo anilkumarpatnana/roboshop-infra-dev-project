@@ -134,3 +134,19 @@ resource "aws_lb_listener_rule" "cart" {
   }
 }
 
+resource "terraform_data" "terminate_cart_instance" {
+
+  triggers_replace = [
+    module.cart.instance_id
+  ]
+
+  depends_on = [ aws_autoscaling_policy.cart ]
+
+  provisioner "local-exec" {
+
+    command = "aws ec2 terminate-instances --instance-ids ${module.cart.instance_id}"
+
+  }
+  
+}
+
