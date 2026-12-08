@@ -9,4 +9,10 @@ output "instance_id" {
     value = module.shipping.instance_id
 }
 
+output "component" {
+
+    value = local.component
+  
+}
+
 
