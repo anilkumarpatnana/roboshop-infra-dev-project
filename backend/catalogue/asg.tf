@@ -72,7 +72,7 @@ resource "aws_autoscaling_group" "catalogue" {
   min_size                  = 2
   health_check_grace_period = 300
   health_check_type         = "ELB"
-  desired_capacity          = 4
+  desired_capacity          = 2
   force_delete              = true
   vpc_zone_identifier       = [local.private_subnet_ids[0]]
   
