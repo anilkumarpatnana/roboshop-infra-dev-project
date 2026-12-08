@@ -118,3 +118,19 @@ resource "aws_autoscaling_policy" "cart" {
   
 }
 
+resource "aws_lb_listener_rule" "cart" {
+  listener_arn = local.backend_alb_listener_arn
+  priority     = 10
+
+  action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.cart.arn
+  }
+
+  condition {
+    host_header {
+      values = ["catalogue.backend-alb-${var.environment}.${local.domain_name}"]
+    }
+  }
+}
+
