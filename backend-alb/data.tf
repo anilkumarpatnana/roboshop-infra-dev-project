@@ -11,9 +11,9 @@ data "aws_ssm_parameter" "private_subnet_ids" {
 }
 
 
-data "aws_route53_zone" "zone_id" {
+data "aws_ssm_parameter" "zone_id" {
 
-    name = "anilkumarpatnana.online"
+    name ="/${var.project}/${var.environment}/zone_id"
   
 }
 

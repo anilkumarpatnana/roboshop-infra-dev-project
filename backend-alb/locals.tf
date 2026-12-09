@@ -10,7 +10,7 @@ locals {
 
     domain_name = "anilkumarpatnana.online"
 
-    zone_id = data.aws_route53_zone.zone_id.id
+    zone_id = data.aws_ssm_parameter.zone_id.value
 
     common_name = "${var.project}-${var.environment}-${local.component}"
 

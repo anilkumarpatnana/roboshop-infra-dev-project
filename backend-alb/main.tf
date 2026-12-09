@@ -28,13 +28,7 @@ resource "aws_lb_listener" "http" {
   }
 }
 
-resource "aws_ssm_parameter" "zone_id" {
 
-  name = "/${var.project}/${var.environment}/zone_id"
-  type = "String"
-  value = data.aws_route53_zone.zone_id.id
-  
-}
 
 resource "aws_ssm_parameter" "backend-alb-listener-arn" {
 
