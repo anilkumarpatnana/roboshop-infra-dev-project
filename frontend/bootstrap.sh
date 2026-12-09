@@ -10,4 +10,4 @@ cd /home/ec2-user/Roboshop-Ansible-V3
 
 git pull
 
-ansible-playbook -e component=frontend -e env=dev main.yaml
+ansible-playbook -e component=frontend -e env=dev -e domain=anilkumarpatnana.online main.yaml
