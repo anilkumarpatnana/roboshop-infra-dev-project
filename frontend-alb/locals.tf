@@ -5,7 +5,7 @@ locals {
 
     frontend_alb_sg_id = data.aws_ssm_parameter.frontend_alb_sg_id.value
 
-
+frontend_alb_certificate_arn = data.aws_ssm_parameter.frontend_alb_certificate_arn.value
 
 
     domain_name = "anilkumarpatnana.online"

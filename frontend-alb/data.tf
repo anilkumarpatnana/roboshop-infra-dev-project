@@ -17,3 +17,10 @@ data "aws_route53_zone" "zone_id" {
   
 }
 
+data "aws_ssm_parameter" "frontend_alb_certificate_arn" {
+
+    name ="/${var.project}/${var.environment}/frontend_alb_certificate_arn"
+  
+}
+
+
