@@ -129,7 +129,7 @@ resource "aws_lb_listener_rule" "frontend" {
 
   condition {
     host_header {
-      values = ["${local.component}.frontend-alb-${var.environment}.${local.domain_name}"]
+      values = ["${var.project}-${var.environment}.${local.domain_name}"]
     }
   }
 }
