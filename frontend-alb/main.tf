@@ -37,7 +37,7 @@ resource "aws_ssm_parameter" "frontend_alb_listener_arn" {
 }
 resource "aws_route53_record" "frontend_alb" {
   zone_id = local.zone_id
-  name    = "*.${local.component}-${var.environment}.${local.domain_name}"
+  name    = "${var.project}-${var.environment}.${local.domain_name}"
   type    = "A"
 
   alias {
