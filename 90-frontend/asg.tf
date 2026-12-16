@@ -49,7 +49,7 @@ resource "aws_launch_template" "frontend" {
 
 resource "aws_lb_target_group" "frontend" {
   name = "${var.project}-${var.environment}-${local.component}-TG"
-  port     = 8080
+  port     = 80
   protocol = "HTTP"
   vpc_id   = local.vpc_id
   deregistration_delay = 10
