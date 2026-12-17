@@ -355,6 +355,63 @@ resource "aws_vpc_security_group_ingress_rule" "backend_alb_bastion" {
 
 }
 
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_catalogue" {
+  security_group_id = local.backend_alb_sg_id  # give sg id where you want to add rule
+  description       = "Allowing connections from catalogue  on port no 80"
+  
+  ip_protocol       = "tcp"
+  from_port         = 80
+  to_port           = 80
+  referenced_security_group_id = local.catalogue_sg_id  # source, where traffic is coming from 
+
+}
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_cart" {
+  security_group_id = local.backend_alb_sg_id  # give sg id where you want to add rule
+  description       = "Allowing connections from cart  on port no 80"
+  
+  ip_protocol       = "tcp"
+  from_port         = 80
+  to_port           = 80
+  referenced_security_group_id = local.cart_sg_id  # source, where traffic is coming from 
+
+}
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_user" {
+  security_group_id = local.backend_alb_sg_id  # give sg id where you want to add rule
+  description       = "Allowing connections from user  on port no 80"
+  
+  ip_protocol       = "tcp"
+  from_port         = 80
+  to_port           = 80
+  referenced_security_group_id = local.user_sg_id  # source, where traffic is coming from 
+
+}
+
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_shipping" {
+  security_group_id = local.backend_alb_sg_id  # give sg id where you want to add rule
+  description       = "Allowing connections from shipping  on port no 80"
+  
+  ip_protocol       = "tcp"
+  from_port         = 80
+  to_port           = 80
+  referenced_security_group_id = local.shipping_sg_id  # source, where traffic is coming from 
+
+}
+
+resource "aws_vpc_security_group_ingress_rule" "backend_alb_payment" {
+  security_group_id = local.backend_alb_sg_id  # give sg id where you want to add rule
+  description       = "Allowing connections from payment  on port no 80"
+  
+  ip_protocol       = "tcp"
+  from_port         = 80
+  to_port           = 80
+  referenced_security_group_id = local.payment_sg_id  # source, where traffic is coming from 
+
+}
+
+
+
+
+
 
 
 # frontend is accepting connections from bastion
