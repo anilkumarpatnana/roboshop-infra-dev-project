@@ -17,6 +17,3 @@ data "aws_ssm_parameter" "zone_id" {
   
 }
 
-data "aws_ssm_parameter" "backend_alb_listener_arn" {
-  name = "/${var.project}/${var.environment}/backend_alb_listener_arn"
-}
