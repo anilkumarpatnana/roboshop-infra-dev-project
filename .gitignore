@@ -23,3 +23,7 @@ override.tf.json
 .terraformrc
 terraform.rc
 .vscode/
+
+create-bastion.sh
+create-local.sh
+destroy.sh
