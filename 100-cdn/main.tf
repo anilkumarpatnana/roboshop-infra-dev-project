@@ -15,6 +15,8 @@ resource "aws_cloudfront_distribution" "alb_cdn" {
     }
   }
 
+  
+
   default_cache_behavior {
     target_origin_id       = "${var.project}-${var.environment}.${local.domain_name}"
     viewer_protocol_policy = "redirect-to-https"
@@ -57,7 +59,7 @@ resource "aws_cloudfront_distribution" "alb_cdn" {
   restrictions {
     geo_restriction {
       restriction_type = "whitelist"
-      locations        = ["US"]
+      locations        = ["IN"]
     }
   }
 
